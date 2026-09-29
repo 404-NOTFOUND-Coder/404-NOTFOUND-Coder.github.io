@@ -395,6 +395,83 @@ const works = [
     outputs: ["失败清单", "证据与假设表", "最小修改方案", "针对性测试和回归检查"],
     guardrails: ["失败尚未定位时不得批量修改文件", "无法复现时先补日志和诊断", "修改必须经测试证明有效且未引入回归"],
   },
+  {
+    slug: "prompt-to-skill",
+    source: "assets/2026-09-12_prompt_to_skill/publish.md",
+    category: "Agent协作",
+    description: "把反复使用的 Prompt 整理成有触发条件、输入、步骤和验收标准的 Skill。",
+    tags: ["Prompt", "Skill", "AI工作流"],
+    inputs: ["已经用过的 Prompt", "真实使用场景及失败案例", "需要的输入材料", "完成标准与不可执行动作"],
+    steps: ["找出重复出现的任务和适用边界", "写明何时触发以及必须提供的输入", "把稳定做法整理成可执行步骤", "定义输出格式、验收项和停止条件", "用一个真实案例试跑并修订"],
+    outputs: ["Skill 草稿", "触发与输入清单", "验收和停止条件", "试跑时需核对的问题"],
+    guardrails: ["不要把单次对话里的私人信息写进 Skill", "缺少必要输入时先询问", "文件修改、外部提交和删除须明确权限及停止条件", "未试跑前不得宣称可稳定复用"],
+  },
+  {
+    slug: "five-minute-recall",
+    source: "assets/2026-09-15_close_ai_five_minutes/publish.md",
+    category: "科研学习",
+    description: "关掉 AI 后用五分钟复述、画逻辑和举反例，再回原资料检验理解。",
+    tags: ["AI学习", "闭卷回忆", "学习方法"],
+    inputs: ["原始教材或论文段落", "刚学的概念", "不看 AI 写下的复述、步骤或反例"],
+    steps: ["先让学习者独立写下核心结论和逻辑链", "标出记不清或只能复述措辞的位置", "将复述逐项对照原始材料", "区分事实遗漏、逻辑断点和未证实的推断", "给出下一轮最小复习任务"],
+    outputs: ["闭卷回忆核对表", "理解缺口", "仍然不会的问题", "回读位置与复习动作"],
+    guardrails: ["不要在闭卷阶段替学习者补答案", "不能只凭 AI 回答判定原文含义", "原文没有支持的内容标为待核对"],
+  },
+  {
+    slug: "false-premise-check",
+    source: "assets/2026-09-17_ai_false_premise/publish.md",
+    category: "信息判断",
+    description: "先检查提问里的事实前提与隐藏假设，再决定是否继续回答。",
+    tags: ["错误前提", "事实核验", "AI提问"],
+    inputs: ["原始问题", "能核对的资料或出处", "回答用途和错误风险"],
+    steps: ["拆出问题中的可验证事实与隐含假设", "分别标记已证实、存疑和错误前提", "指出错误或证据缺口及核对路径", "仅在修正前提后回答可回答的部分"],
+    outputs: ["前提核对表", "需更正的问题表述", "可回答部分", "待人工查证的来源清单"],
+    guardrails: ["没有可靠材料时不要把存疑写成错误", "不能顺着错误前提编造细节", "重要结论须回原文、数据或可靠来源复核"],
+  },
+  {
+    slug: "model-four-tests",
+    source: "assets/2026-09-19_model_four_tests/publish.md",
+    category: "信息判断",
+    description: "用同一组真实任务检验模型是否听懂、承认不确定、交付可用并能改错。",
+    tags: ["模型评测", "AI实测", "工具选择"],
+    inputs: ["要比较的模型和版本", "同一组真实任务与材料", "预期输出和验收标准", "人工复核结果"],
+    steps: ["固定输入和测试条件", "检查模型是否理解任务约束", "记录未知信息时是否承认不确定", "按验收标准检查交付物可用性", "提供相同纠错信息并观察修正结果"],
+    outputs: ["四项测试记录表", "每项通过证据", "失败与不确定项", "适用场景结论"],
+    guardrails: ["没有实测结果时只给测试方案，不编造分数", "比较时保持题目和条件一致", "不凭单一任务断言模型整体优劣"],
+  },
+  {
+    slug: "ai-time-audit",
+    source: "assets/2026-09-22_ai_time_log/publish.md",
+    category: "自我管理",
+    description: "把准备、生成调整、核对返工和交付时间算全，评估 AI 是否真的省时。",
+    tags: ["时间账本", "AI效率", "任务复盘"],
+    inputs: ["同类任务的开始与结束时间", "准备材料耗时", "AI 生成与调整耗时", "人工核对返工耗时", "最终交付标准"],
+    steps: ["按任务记录四段耗时", "核对是否达到相同交付标准", "合计 AI 参与后的实际总时间", "与可比的非 AI 流程对照", "找出返工最多的环节"],
+    outputs: ["任务时间账本", "总耗时与可比性说明", "返工来源", "下一次流程调整"],
+    guardrails: ["缺少可比基线时不计算节省百分比", "不能只比较第一版生成速度", "记录真实耗时，不预设 AI 一定更快"],
+  },
+  {
+    slug: "ai-memory-audit",
+    source: "assets/2026-09-24_ai_memory_cleanup/publish.md",
+    category: "信息判断",
+    description: "盘点 AI 长期记忆，区分继续保留、需要更正和应删除的信息。",
+    tags: ["AI记忆", "隐私", "信息清理"],
+    inputs: ["用户主动提供的记忆条目", "当前项目和偏好", "需要保留的长期信息", "所在产品支持的记忆管理能力"],
+    steps: ["按长期有用、已变化、未经确认和敏感信息分类", "指出每条记忆的依据和最近核对时间", "提出保留、更正或删除建议", "列出需在具体产品设置中人工执行的操作"],
+    outputs: ["记忆审查表", "更正建议", "删除候选", "用户手动核验清单"],
+    guardrails: ["不得声称已经读取或删除无法访问的产品记忆", "不得要求粘贴密码或敏感聊天原文", "实际删除前由用户在产品内确认", "不同产品的能力需分别核对"],
+  },
+  {
+    slug: "cycling-route-check",
+    source: "assets/2026-09-26_chengdu_ai_cycling/publish.md",
+    category: "生活场景",
+    description: "让 AI 路线草图接受体力、路况、天气、补给和返程条件的现实检查。",
+    tags: ["骑行", "路线规划", "成都生活"],
+    inputs: ["大致出发与结束区域（无需精确住址）", "骑行时间和体力上限", "爬坡偏好", "补水与休息需求", "实时天气和路况来源"],
+    steps: ["根据限制拟定候选路线和最远折返点", "列出爬坡、复杂路口、补给及撤退点", "标记天气和路况必须实时核实的位置", "给出缩短路线和提前返程方案"],
+    outputs: ["候选路线草图", "补给与休息检查点", "风险和待核实项", "缩短及返程方案"],
+    guardrails: ["不要编造实时天气、道路开放状态或商家营业情况", "不公开用户精确住址和固定出行规律", "天气或路况不适合时建议取消骑行", "骑行安全优先于路线完整性"],
+  },
 ];
 
 function readTitle(markdown) {
@@ -439,18 +516,25 @@ function ensureDir(path) {
   mkdirSync(path, { recursive: true });
 }
 
+const previousCatalog = JSON.parse(readFileSync(catalogPath, "utf8"));
+const previousBySlug = new Map(previousCatalog.map((item) => [item.slug, item]));
+const resolvedWorks = works.map((draft) => {
+  const sourcePath = join(sourceRoot, draft.source);
+  const title = existsSync(sourcePath)
+    ? readTitle(readFileSync(sourcePath, "utf8"))
+    : previousBySlug.get(draft.slug)?.title;
+  if (!title) throw new Error(`Missing source for new workflow: ${draft.source}`);
+  return { ...draft, title };
+});
+
 rmSync(downloadsRoot, { recursive: true, force: true });
-rmSync(coversRoot, { recursive: true, force: true });
 ensureDir(downloadsRoot);
 ensureDir(coversRoot);
 
 const catalog = [];
 
-for (const draft of works) {
-  const sourcePath = join(sourceRoot, draft.source);
-  const sourceMarkdown = readFileSync(sourcePath, "utf8");
-  const title = readTitle(sourceMarkdown);
-  const work = { ...draft, title };
+for (const work of resolvedWorks) {
+  const sourcePath = join(sourceRoot, work.source);
   const sourceDate = readSourceDate(work.source);
   const archiveTimestamp = new Date(`${sourceDate}T00:00:00Z`);
   const prompt = promptText(work);
@@ -488,11 +572,13 @@ for (const draft of works) {
   utimesSync(itemZip, archiveTimestamp, archiveTimestamp);
 
   let cover = null;
-  if (draft.source.startsWith("assets/")) {
+  if (work.source.startsWith("assets/")) {
     const coverSource = join(dirname(sourcePath), "01.png");
+    const coverName = `${work.slug}.png`;
     if (existsSync(coverSource)) {
-      const coverName = `${work.slug}.png`;
       copyFileSync(coverSource, join(coversRoot, coverName));
+      cover = `/covers/${coverName}`;
+    } else if (existsSync(join(coversRoot, coverName))) {
       cover = `/covers/${coverName}`;
     }
   }

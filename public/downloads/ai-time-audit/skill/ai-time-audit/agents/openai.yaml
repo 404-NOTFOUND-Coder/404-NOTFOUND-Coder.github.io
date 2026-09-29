@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI说能省2小时，我掐表记了一周"
+  short_description: "把准备、生成调整、核对返工和交付时间算全，评估 AI 是否真的省时。可直接复用的AI工作流模板。"
+  default_prompt: "Use $ai-time-audit to process my material with this workflow."

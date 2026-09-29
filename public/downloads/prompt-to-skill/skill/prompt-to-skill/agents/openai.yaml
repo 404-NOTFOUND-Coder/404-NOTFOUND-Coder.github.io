@@ -1,0 +1,4 @@
+interface:
+  display_name: "我不再只收藏Prompt，开始把方法做成Skill"
+  short_description: "把反复使用的 Prompt 整理成有触发条件、输入、步骤和验收标准的 Skill。可直接复用的AI工作流模板。"
+  default_prompt: "Use $prompt-to-skill to process my material with this workflow."

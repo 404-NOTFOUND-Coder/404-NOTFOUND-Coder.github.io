@@ -1,0 +1,4 @@
+interface:
+  display_name: "新模型又来了，我先拿4个土办法试试"
+  short_description: "用同一组真实任务检验模型是否听懂、承认不确定、交付可用并能改错。可直接复用的AI工作流模板。"
+  default_prompt: "Use $model-four-tests to process my material with this workflow."

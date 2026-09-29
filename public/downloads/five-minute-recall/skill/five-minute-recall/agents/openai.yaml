@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI解释得再清楚，我也会关掉它5分钟"
+  short_description: "关掉 AI 后用五分钟复述、画逻辑和举反例，再回原资料检验理解。可直接复用的AI工作流模板。"
+  default_prompt: "Use $five-minute-recall to process my material with this workflow."

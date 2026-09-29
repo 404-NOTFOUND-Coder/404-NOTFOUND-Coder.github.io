@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI越来越懂我，我反而开始删记忆"
+  short_description: "盘点 AI 长期记忆，区分继续保留、需要更正和应删除的信息。可直接复用的AI工作流模板。"
+  default_prompt: "Use $ai-memory-audit to process my material with this workflow."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "我故意说错一句，AI会不会顺着我编？"
+  short_description: "先检查提问里的事实前提与隐藏假设，再决定是否继续回答。可直接复用的AI工作流模板。"
+  default_prompt: "Use $false-premise-check to process my material with this workflow."

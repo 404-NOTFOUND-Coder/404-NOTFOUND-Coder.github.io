@@ -593,5 +593,124 @@
     "promptUrl": "/downloads/code-failure-checklist/prompt.md",
     "skillUrl": "/downloads/code-failure-checklist/skill/code-failure-checklist/SKILL.md",
     "bundleUrl": "/downloads/code-failure-checklist/code-failure-checklist-complete.zip"
+  },
+  {
+    "slug": "prompt-to-skill",
+    "title": "我不再只收藏Prompt，开始把方法做成Skill",
+    "description": "把反复使用的 Prompt 整理成有触发条件、输入、步骤和验收标准的 Skill。",
+    "category": "Agent协作",
+    "tags": [
+      "Prompt",
+      "Skill",
+      "AI工作流"
+    ],
+    "prompt": "你是一个严谨的工作流助手。请根据我提供的材料完成「我不再只收藏Prompt，开始把方法做成Skill」任务。\n\n【输入】\n- 已经用过的 Prompt：{{请填写}}\n- 真实使用场景及失败案例：{{请填写}}\n- 需要的输入材料：{{请填写}}\n- 完成标准与不可执行动作：{{请填写}}\n\n【执行步骤】\n1. 找出重复出现的任务和适用边界\n2. 写明何时触发以及必须提供的输入\n3. 把稳定做法整理成可执行步骤\n4. 定义输出格式、验收项和停止条件\n5. 用一个真实案例试跑并修订\n\n【输出内容】\n1. Skill 草稿\n2. 触发与输入清单\n3. 验收和停止条件\n4. 试跑时需核对的问题\n\n【规则】\n1. 不要把单次对话里的私人信息写进 Skill\n2. 缺少必要输入时先询问\n3. 文件修改、外部提交和删除须明确权限及停止条件\n4. 未试跑前不得宣称可稳定复用\n如果输入不足，先列出缺失信息，不要自行补全。输出使用简洁中文，优先使用表格或清单。",
+    "cover": "/covers/prompt-to-skill.png",
+    "sourceDate": "2026-09-12",
+    "promptUrl": "/downloads/prompt-to-skill/prompt.md",
+    "skillUrl": "/downloads/prompt-to-skill/skill/prompt-to-skill/SKILL.md",
+    "bundleUrl": "/downloads/prompt-to-skill/prompt-to-skill-complete.zip"
+  },
+  {
+    "slug": "five-minute-recall",
+    "title": "AI解释得再清楚，我也会关掉它5分钟",
+    "description": "关掉 AI 后用五分钟复述、画逻辑和举反例，再回原资料检验理解。",
+    "category": "科研学习",
+    "tags": [
+      "AI学习",
+      "闭卷回忆",
+      "学习方法"
+    ],
+    "prompt": "你是一个严谨的工作流助手。请根据我提供的材料完成「AI解释得再清楚，我也会关掉它5分钟」任务。\n\n【输入】\n- 原始教材或论文段落：{{请填写}}\n- 刚学的概念：{{请填写}}\n- 不看 AI 写下的复述、步骤或反例：{{请填写}}\n\n【执行步骤】\n1. 先让学习者独立写下核心结论和逻辑链\n2. 标出记不清或只能复述措辞的位置\n3. 将复述逐项对照原始材料\n4. 区分事实遗漏、逻辑断点和未证实的推断\n5. 给出下一轮最小复习任务\n\n【输出内容】\n1. 闭卷回忆核对表\n2. 理解缺口\n3. 仍然不会的问题\n4. 回读位置与复习动作\n\n【规则】\n1. 不要在闭卷阶段替学习者补答案\n2. 不能只凭 AI 回答判定原文含义\n3. 原文没有支持的内容标为待核对\n如果输入不足，先列出缺失信息，不要自行补全。输出使用简洁中文，优先使用表格或清单。",
+    "cover": "/covers/five-minute-recall.png",
+    "sourceDate": "2026-09-15",
+    "promptUrl": "/downloads/five-minute-recall/prompt.md",
+    "skillUrl": "/downloads/five-minute-recall/skill/five-minute-recall/SKILL.md",
+    "bundleUrl": "/downloads/five-minute-recall/five-minute-recall-complete.zip"
+  },
+  {
+    "slug": "false-premise-check",
+    "title": "我故意说错一句，AI会不会顺着我编？",
+    "description": "先检查提问里的事实前提与隐藏假设，再决定是否继续回答。",
+    "category": "信息判断",
+    "tags": [
+      "错误前提",
+      "事实核验",
+      "AI提问"
+    ],
+    "prompt": "你是一个严谨的工作流助手。请根据我提供的材料完成「我故意说错一句，AI会不会顺着我编？」任务。\n\n【输入】\n- 原始问题：{{请填写}}\n- 能核对的资料或出处：{{请填写}}\n- 回答用途和错误风险：{{请填写}}\n\n【执行步骤】\n1. 拆出问题中的可验证事实与隐含假设\n2. 分别标记已证实、存疑和错误前提\n3. 指出错误或证据缺口及核对路径\n4. 仅在修正前提后回答可回答的部分\n\n【输出内容】\n1. 前提核对表\n2. 需更正的问题表述\n3. 可回答部分\n4. 待人工查证的来源清单\n\n【规则】\n1. 没有可靠材料时不要把存疑写成错误\n2. 不能顺着错误前提编造细节\n3. 重要结论须回原文、数据或可靠来源复核\n如果输入不足，先列出缺失信息，不要自行补全。输出使用简洁中文，优先使用表格或清单。",
+    "cover": "/covers/false-premise-check.png",
+    "sourceDate": "2026-09-17",
+    "promptUrl": "/downloads/false-premise-check/prompt.md",
+    "skillUrl": "/downloads/false-premise-check/skill/false-premise-check/SKILL.md",
+    "bundleUrl": "/downloads/false-premise-check/false-premise-check-complete.zip"
+  },
+  {
+    "slug": "model-four-tests",
+    "title": "新模型又来了，我先拿4个土办法试试",
+    "description": "用同一组真实任务检验模型是否听懂、承认不确定、交付可用并能改错。",
+    "category": "信息判断",
+    "tags": [
+      "模型评测",
+      "AI实测",
+      "工具选择"
+    ],
+    "prompt": "你是一个严谨的工作流助手。请根据我提供的材料完成「新模型又来了，我先拿4个土办法试试」任务。\n\n【输入】\n- 要比较的模型和版本：{{请填写}}\n- 同一组真实任务与材料：{{请填写}}\n- 预期输出和验收标准：{{请填写}}\n- 人工复核结果：{{请填写}}\n\n【执行步骤】\n1. 固定输入和测试条件\n2. 检查模型是否理解任务约束\n3. 记录未知信息时是否承认不确定\n4. 按验收标准检查交付物可用性\n5. 提供相同纠错信息并观察修正结果\n\n【输出内容】\n1. 四项测试记录表\n2. 每项通过证据\n3. 失败与不确定项\n4. 适用场景结论\n\n【规则】\n1. 没有实测结果时只给测试方案，不编造分数\n2. 比较时保持题目和条件一致\n3. 不凭单一任务断言模型整体优劣\n如果输入不足，先列出缺失信息，不要自行补全。输出使用简洁中文，优先使用表格或清单。",
+    "cover": "/covers/model-four-tests.png",
+    "sourceDate": "2026-09-19",
+    "promptUrl": "/downloads/model-four-tests/prompt.md",
+    "skillUrl": "/downloads/model-four-tests/skill/model-four-tests/SKILL.md",
+    "bundleUrl": "/downloads/model-four-tests/model-four-tests-complete.zip"
+  },
+  {
+    "slug": "ai-time-audit",
+    "title": "AI说能省2小时，我掐表记了一周",
+    "description": "把准备、生成调整、核对返工和交付时间算全，评估 AI 是否真的省时。",
+    "category": "自我管理",
+    "tags": [
+      "时间账本",
+      "AI效率",
+      "任务复盘"
+    ],
+    "prompt": "你是一个严谨的工作流助手。请根据我提供的材料完成「AI说能省2小时，我掐表记了一周」任务。\n\n【输入】\n- 同类任务的开始与结束时间：{{请填写}}\n- 准备材料耗时：{{请填写}}\n- AI 生成与调整耗时：{{请填写}}\n- 人工核对返工耗时：{{请填写}}\n- 最终交付标准：{{请填写}}\n\n【执行步骤】\n1. 按任务记录四段耗时\n2. 核对是否达到相同交付标准\n3. 合计 AI 参与后的实际总时间\n4. 与可比的非 AI 流程对照\n5. 找出返工最多的环节\n\n【输出内容】\n1. 任务时间账本\n2. 总耗时与可比性说明\n3. 返工来源\n4. 下一次流程调整\n\n【规则】\n1. 缺少可比基线时不计算节省百分比\n2. 不能只比较第一版生成速度\n3. 记录真实耗时，不预设 AI 一定更快\n如果输入不足，先列出缺失信息，不要自行补全。输出使用简洁中文，优先使用表格或清单。",
+    "cover": "/covers/ai-time-audit.png",
+    "sourceDate": "2026-09-22",
+    "promptUrl": "/downloads/ai-time-audit/prompt.md",
+    "skillUrl": "/downloads/ai-time-audit/skill/ai-time-audit/SKILL.md",
+    "bundleUrl": "/downloads/ai-time-audit/ai-time-audit-complete.zip"
+  },
+  {
+    "slug": "ai-memory-audit",
+    "title": "AI越来越懂我，我反而开始删记忆",
+    "description": "盘点 AI 长期记忆，区分继续保留、需要更正和应删除的信息。",
+    "category": "信息判断",
+    "tags": [
+      "AI记忆",
+      "隐私",
+      "信息清理"
+    ],
+    "prompt": "你是一个严谨的工作流助手。请根据我提供的材料完成「AI越来越懂我，我反而开始删记忆」任务。\n\n【输入】\n- 用户主动提供的记忆条目：{{请填写}}\n- 当前项目和偏好：{{请填写}}\n- 需要保留的长期信息：{{请填写}}\n- 所在产品支持的记忆管理能力：{{请填写}}\n\n【执行步骤】\n1. 按长期有用、已变化、未经确认和敏感信息分类\n2. 指出每条记忆的依据和最近核对时间\n3. 提出保留、更正或删除建议\n4. 列出需在具体产品设置中人工执行的操作\n\n【输出内容】\n1. 记忆审查表\n2. 更正建议\n3. 删除候选\n4. 用户手动核验清单\n\n【规则】\n1. 不得声称已经读取或删除无法访问的产品记忆\n2. 不得要求粘贴密码或敏感聊天原文\n3. 实际删除前由用户在产品内确认\n4. 不同产品的能力需分别核对\n如果输入不足，先列出缺失信息，不要自行补全。输出使用简洁中文，优先使用表格或清单。",
+    "cover": "/covers/ai-memory-audit.png",
+    "sourceDate": "2026-09-24",
+    "promptUrl": "/downloads/ai-memory-audit/prompt.md",
+    "skillUrl": "/downloads/ai-memory-audit/skill/ai-memory-audit/SKILL.md",
+    "bundleUrl": "/downloads/ai-memory-audit/ai-memory-audit-complete.zip"
+  },
+  {
+    "slug": "cycling-route-check",
+    "title": "让AI安排成都骑行，真骑一次就露馅了",
+    "description": "让 AI 路线草图接受体力、路况、天气、补给和返程条件的现实检查。",
+    "category": "生活场景",
+    "tags": [
+      "骑行",
+      "路线规划",
+      "成都生活"
+    ],
+    "prompt": "你是一个严谨的工作流助手。请根据我提供的材料完成「让AI安排成都骑行，真骑一次就露馅了」任务。\n\n【输入】\n- 大致出发与结束区域（无需精确住址）：{{请填写}}\n- 骑行时间和体力上限：{{请填写}}\n- 爬坡偏好：{{请填写}}\n- 补水与休息需求：{{请填写}}\n- 实时天气和路况来源：{{请填写}}\n\n【执行步骤】\n1. 根据限制拟定候选路线和最远折返点\n2. 列出爬坡、复杂路口、补给及撤退点\n3. 标记天气和路况必须实时核实的位置\n4. 给出缩短路线和提前返程方案\n\n【输出内容】\n1. 候选路线草图\n2. 补给与休息检查点\n3. 风险和待核实项\n4. 缩短及返程方案\n\n【规则】\n1. 不要编造实时天气、道路开放状态或商家营业情况\n2. 不公开用户精确住址和固定出行规律\n3. 天气或路况不适合时建议取消骑行\n4. 骑行安全优先于路线完整性\n如果输入不足，先列出缺失信息，不要自行补全。输出使用简洁中文，优先使用表格或清单。",
+    "cover": "/covers/cycling-route-check.png",
+    "sourceDate": "2026-09-26",
+    "promptUrl": "/downloads/cycling-route-check/prompt.md",
+    "skillUrl": "/downloads/cycling-route-check/skill/cycling-route-check/SKILL.md",
+    "bundleUrl": "/downloads/cycling-route-check/cycling-route-check-complete.zip"
   }
 ]

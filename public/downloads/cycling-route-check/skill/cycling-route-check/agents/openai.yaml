@@ -1,0 +1,4 @@
+interface:
+  display_name: "让AI安排成都骑行，真骑一次就露馅了"
+  short_description: "让 AI 路线草图接受体力、路况、天气、补给和返程条件的现实检查。可直接复用的AI工作流模板。"
+  default_prompt: "Use $cycling-route-check to process my material with this workflow."
