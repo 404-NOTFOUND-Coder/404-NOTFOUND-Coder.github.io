@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI剪得很燃，我却加回了最喘的6秒"
+  short_description: "围绕一个舍不得删的骑行瞬间，编排能核对时长和原声的短片时间轴。可直接复用的AI工作流模板。"
+  default_prompt: "Use $ride-highlight-timeline to process my material with this workflow."

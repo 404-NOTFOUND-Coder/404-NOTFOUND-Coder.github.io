@@ -1,0 +1,4 @@
+interface:
+  display_name: "返程收行李，AI别再给我列100件了"
+  short_description: "只对照已装物品查漏，优先找出缺了就会影响返程的东西。可直接复用的AI工作流模板。"
+  default_prompt: "Use $return-trip-packing to process my material with this workflow."

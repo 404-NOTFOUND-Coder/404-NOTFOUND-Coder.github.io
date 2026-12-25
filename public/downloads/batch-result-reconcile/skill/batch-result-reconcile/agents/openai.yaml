@@ -1,0 +1,4 @@
+interface:
+  display_name: "进度条100%，怎么还有3张没处理？"
+  short_description: "逐一核对原始编号和最终产物，找出被进度条掩盖的失败、漏项和重复计数。可直接复用的AI工作流模板。"
+  default_prompt: "Use $batch-result-reconcile to process my material with this workflow."

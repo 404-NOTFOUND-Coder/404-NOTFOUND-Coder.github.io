@@ -1,0 +1,4 @@
+interface:
+  display_name: "字幕说杯子被拿走了，画面却还在"
+  short_description: "将同一时间的画面、字幕和声音分开记录，找出互相矛盾的地方。可直接复用的AI工作流模板。"
+  default_prompt: "Use $video-channel-conflicts to process my material with this workflow."

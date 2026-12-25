@@ -1,0 +1,4 @@
+interface:
+  display_name: "这3张图，整理得再好也不能发"
+  short_description: "把照片筛选经验变成逐张可查的排除规则，区分素材候选与公开授权。可直接复用的AI工作流模板。"
+  default_prompt: "Use $photo-release-screen to process my material with this workflow."

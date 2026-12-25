@@ -1,0 +1,4 @@
+interface:
+  display_name: "录音转完了，我先看它听错了啥"
+  short_description: "总结前先找出可能听错的术语、人名、数字和否定词，给出回听清单。可直接复用的AI工作流模板。"
+  default_prompt: "Use $transcript-first-pass to process my material with this workflow."

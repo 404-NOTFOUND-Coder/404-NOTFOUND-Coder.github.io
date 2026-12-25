@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI都上峰会了，我还在改文件名"
+  short_description: "先用几份代表性文件试排新名字，查出重名和缺字段，再决定是否扩批。可直接复用的AI工作流模板。"
+  default_prompt: "Use $file-rename-pilot to process my material with this workflow."

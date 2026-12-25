@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI都弄好了，为什么还等我确认？"
+  short_description: "把已完成的准备工作与仍需授权的外部动作分开，列清工具成本和确认人。可直接复用的AI工作流模板。"
+  default_prompt: "Use $agent-final-approval to process my material with this workflow."

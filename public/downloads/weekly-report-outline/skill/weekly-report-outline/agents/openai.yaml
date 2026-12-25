@@ -1,0 +1,4 @@
+interface:
+  display_name: "周五周报别硬憋｜用AI先搭个框架"
+  short_description: "把一周散落的记录整理成有结果、有卡点、有下周动作的周报。可直接复用的AI工作流模板。"
+  default_prompt: "Use $weekly-report-outline to process my material with this workflow."

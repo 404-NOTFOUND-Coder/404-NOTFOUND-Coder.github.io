@@ -1,0 +1,4 @@
+interface:
+  display_name: "假期照片一大堆，我让AI先别修图"
+  short_description: "先按故事给照片分组，从每组选一两张，保留能说明选择的原图编号。可直接复用的AI工作流模板。"
+  default_prompt: "Use $photo-story-selection to process my material with this workflow."

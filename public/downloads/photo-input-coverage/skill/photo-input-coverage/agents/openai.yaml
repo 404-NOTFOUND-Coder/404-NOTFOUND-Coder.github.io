@@ -1,0 +1,4 @@
+interface:
+  display_name: "刚才还好好的，换批照片就卡住了"
+  short_description: "按格式、来源和缺失字段安排兼容性检查，明确哪类照片实际试过。可直接复用的AI工作流模板。"
+  default_prompt: "Use $photo-input-coverage to process my material with this workflow."

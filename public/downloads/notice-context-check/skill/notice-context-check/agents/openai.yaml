@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI没带错路，是我少截了一条消息"
+  short_description: "出发前核对通知截图的上下文，把地点、入口和后续变更按证据拼完整。可直接复用的AI工作流模板。"
+  default_prompt: "Use $notice-context-check to process my material with this workflow."

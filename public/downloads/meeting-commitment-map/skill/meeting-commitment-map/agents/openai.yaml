@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI整理完录音，怎么活全归我了？"
+  short_description: "逐句区分谁承诺了任务、谁只是提议、谁在转述别人的安排。可直接复用的AI工作流模板。"
+  default_prompt: "Use $meeting-commitment-map to process my material with this workflow."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "让AI帮我省钱，它劝我再买两件"
+  short_description: "以只买必需品的实付金额为基线，算清凑单到底多花还是少花。可直接复用的AI工作流模板。"
+  default_prompt: "Use $basket-cost-check to process my material with this workflow."

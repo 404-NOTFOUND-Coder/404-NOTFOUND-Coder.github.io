@@ -1,0 +1,4 @@
+interface:
+  display_name: "开学群消息太多，我只让AI提取这3类"
+  short_description: "从班级、课程和实验室通知中筛出截止、提交、回复三类事项。可直接复用的AI工作流模板。"
+  default_prompt: "Use $campus-notice-triage to process my material with this workflow."

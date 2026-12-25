@@ -1,0 +1,4 @@
+interface:
+  display_name: "让AI改句话，差点替我答应饭局"
+  short_description: "只调整回复语气，保留原话里尚未确定的安排、条件和已有承诺。可直接复用的AI工作流模板。"
+  default_prompt: "Use $reply-intent-preserver to process my material with this workflow."

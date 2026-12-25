@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import test from "node:test";
+import { publishedWorks } from "../scripts/published-workflows.mjs";
+
+const expectedCount = 42 + publishedWorks.length;
 
 async function render() {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
@@ -22,7 +25,8 @@ test("server-renders the workflow library", async () => {
   const html = await response.text();
   assert.match(html, /<title>AI 工作流模板库<\/title>/i);
   assert.match(html, /把看过的方法，变成能直接运行的工作流/);
-  assert.match(html, /42(?:<!-- -->)? 个真实工作流/);
+  assert.match(html, new RegExp(`${expectedCount}(?:<!-- -->)? 个真实工作流`));
+  assert.match(html, /AI都弄好了，为什么还等我确认？/);
   assert.match(html, /30页资料，怎么用 AI 10 分钟整理成汇报/);
   assert.match(html, /src="\/covers\/shorter-prompts\.png"/);
   assert.match(html, /https:\/\/www\.xiaohongshu\.com\/user\/profile\/5fce0771000000000100574e/);
@@ -33,9 +37,28 @@ test("server-renders the workflow library", async () => {
 
 test("ships all generated template downloads", async () => {
   const catalog = JSON.parse(await readFile(new URL("../app/catalog.generated.json", import.meta.url), "utf8"));
-  assert.equal(catalog.length, 42);
+  assert.equal(catalog.length, expectedCount);
+  assert.equal(new Set(catalog.map(item => item.slug)).size, expectedCount);
+  const recent = new Map(publishedWorks.map(item => [item.slug, item]));
+  for (const item of catalog) {
+    const published = recent.get(item.slug);
+    if (!published) {
+      assert.ok(item.sourceDate <= "2026-09-26");
+      continue;
+    }
+    assert.equal(item.sourceDate, published.sourceDate);
+    assert.equal(item.title, published.title);
+    const prompt = await readFile(new URL(`../public${item.promptUrl}`, import.meta.url), "utf8");
+    const skill = await readFile(new URL(`../public${item.skillUrl}`, import.meta.url), "utf8");
+    assert.ok(prompt.includes(item.prompt));
+    assert.ok(skill.includes(`name: ${item.slug}\n`));
+    for (const rule of [...published.steps, ...published.guardrails]) {
+      assert.ok(item.prompt.includes(rule) && skill.includes(rule));
+    }
+    recent.delete(item.slug);
+  }
+  assert.equal(recent.size, 0);
   assert.ok(catalog.every((item) => /^\d{4}-\d{2}-\d{2}$/.test(item.sourceDate)));
-  assert.ok(catalog.every((item) => item.sourceDate <= "2026-09-26"));
 
   await Promise.all(
     catalog.flatMap((item) => [

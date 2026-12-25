@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI说这衣服像羊毛，我差点信了"
+  short_description: "把商品图里的外观和标签写明的成分分开，整理下单前要问客服的问题。可直接复用的AI工作流模板。"
+  default_prompt: "Use $product-material-evidence to process my material with this workflow."

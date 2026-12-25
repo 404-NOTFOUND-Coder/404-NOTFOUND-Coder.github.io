@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI造的房间，我连椅子都搬不动"
+  short_description: "区分演示视频与可交互环境，用移动、离开和返回检查场景状态是否延续。可直接复用的AI工作流模板。"
+  default_prompt: "Use $scene-state-persistence to process my material with this workflow."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "组会PPT写得很满，我让AI找最虚的那一页"
+  short_description: "逐页检查判断和证据能否对上，找出最容易被追问的那一页。可直接复用的AI工作流模板。"
+  default_prompt: "Use $slide-evidence-review to process my material with this workflow."

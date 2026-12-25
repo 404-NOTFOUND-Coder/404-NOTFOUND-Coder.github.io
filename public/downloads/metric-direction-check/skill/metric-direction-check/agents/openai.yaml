@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI夸我进步了，其实它把表头看反了"
+  short_description: "计算前先核对表头、单位和指标优劣方向，避免把下降误读成退步。可直接复用的AI工作流模板。"
+  default_prompt: "Use $metric-direction-check to process my material with this workflow."

@@ -2,7 +2,9 @@ import { execFileSync } from "node:child_process";
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
-const projectRoot = "/Users/peter/Desktop/研究生/ai agent/ai-workflow-library";
+import { publishedWorks } from "./published-workflows.mjs";
+
+const projectRoot = join(import.meta.dirname, "..");
 const sourceRoot = "/Users/peter/Desktop/研究生/ai agent/my-channel";
 const downloadsRoot = join(projectRoot, "public", "downloads");
 const coversRoot = join(projectRoot, "public", "covers");
@@ -518,7 +520,7 @@ function ensureDir(path) {
 
 const previousCatalog = JSON.parse(readFileSync(catalogPath, "utf8"));
 const previousBySlug = new Map(previousCatalog.map((item) => [item.slug, item]));
-const resolvedWorks = works.map((draft) => {
+const legacyWorks = works.map((draft) => {
   const sourcePath = join(sourceRoot, draft.source);
   const title = existsSync(sourcePath)
     ? readTitle(readFileSync(sourcePath, "utf8"))
@@ -527,6 +529,15 @@ const resolvedWorks = works.map((draft) => {
   return { ...draft, title };
 });
 
+// New entries use verified publication dates, not dates from draft folder names.
+const resolvedWorks = [...legacyWorks, ...publishedWorks];
+const slugs = new Set();
+for (const work of resolvedWorks) {
+  if (slugs.has(work.slug) || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(work.slug)) {
+    throw new Error(`Invalid or duplicate workflow: ${work.slug}`);
+  }
+  slugs.add(work.slug);
+}
 rmSync(downloadsRoot, { recursive: true, force: true });
 ensureDir(downloadsRoot);
 ensureDir(coversRoot);
@@ -534,8 +545,7 @@ ensureDir(coversRoot);
 const catalog = [];
 
 for (const work of resolvedWorks) {
-  const sourcePath = join(sourceRoot, work.source);
-  const sourceDate = readSourceDate(work.source);
+  const sourceDate = work.sourceDate ?? readSourceDate(work.source);
   const archiveTimestamp = new Date(`${sourceDate}T00:00:00Z`);
   const prompt = promptText(work);
   const itemRoot = join(downloadsRoot, work.slug);
@@ -572,7 +582,8 @@ for (const work of resolvedWorks) {
   utimesSync(itemZip, archiveTimestamp, archiveTimestamp);
 
   let cover = null;
-  if (work.source.startsWith("assets/")) {
+  if (work.source?.startsWith("assets/")) {
+    const sourcePath = join(sourceRoot, work.source);
     const coverSource = join(dirname(sourcePath), "01.png");
     const coverName = `${work.slug}.png`;
     if (existsSync(coverSource)) {

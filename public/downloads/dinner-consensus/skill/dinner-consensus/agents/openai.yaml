@@ -1,0 +1,4 @@
+interface:
+  display_name: "群里都说随便，AI也猜不出吃啥"
+  short_description: "用每人三项的小表找出聚餐共同条件，把没回复和明确不限制分开。可直接复用的AI工作流模板。"
+  default_prompt: "Use $dinner-consensus to process my material with this workflow."

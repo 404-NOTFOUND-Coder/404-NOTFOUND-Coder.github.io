@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI忙了一夜，我只收到一堆文件"
+  short_description: "把零散文件整理成一页结果索引，让每个判断都能回到原始出处。可直接复用的AI工作流模板。"
+  default_prompt: "Use $agent-handoff-index to process my material with this workflow."

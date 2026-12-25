@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI视频挺好看，主角咋换了个人"
+  short_description: "先做相邻两镜的分镜表，检查外形、道具和动作能不能接上。可直接复用的AI工作流模板。"
+  default_prompt: "Use $two-shot-continuity to process my material with this workflow."
